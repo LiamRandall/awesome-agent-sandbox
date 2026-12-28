@@ -60,6 +60,10 @@ Portable, lightweight, self-contained sandboxes for AI coding agents - microVMs,
 
 - **[isol8](https://github.com/mdnmdn/isol8)** **[SUSPICIOUS - see caveat below]** - Cross-platform (Landlock + namespaces on Linux, Seatbelt on macOS, Win32 hook DLL). ~70 embedded TOML profiles with inheritance and auto-detection of agent type. Deny-by-default path access at none/ro/rw levels. `$HOME` replacement with optional seed from real home. Environment sanitization. Policy introspection with dry-run mode.
 
+## WebAssembly Sandboxes
+
+- **[Cosmonic Desktop](https://cosmonic.com/desktop/)** - Runs agents and MCP servers as WebAssembly components on [CNCF wasmCloud](https://github.com/wasmCloud/wasmCloud) (Apache-2.0, built on Wasmtime). A component starts with no network, files or API keys; hosts and folders are granted one by one, and the host makes model calls and holds the key. No shell or package installs inside the sandbox. macOS, Windows and Linux. Runs Codex, Goose and Pi. The app is proprietary, free for personal use and in public beta.
+
 ## Comparison
 
 | Tool | Isolation | Boot | Mount | Networking | State | Agents |
@@ -89,6 +93,7 @@ Portable, lightweight, self-contained sandboxes for AI coding agents - microVMs,
 | nono | Landlock / Seatbelt | Instant | Current dir only, rest of disk invisible | Host allowlist | Snapshots | Claude Code, Codex, Copilot |
 | srt | bwrap + seccomp / Seatbelt | Instant | Path allow/deny with glob patterns | Domain allow/deny via proxy | Ephemeral | Any CLI |
 | isol8 **[SUSPICIOUS]** | Landlock + namespaces / Seatbelt | Instant | Deny-by-default, per-path none/ro/rw | Deferred | Ephemeral home replacement | Auto-detect (~70 profiles) |
+| Cosmonic Desktop | WebAssembly (wasmCloud) | <1ms per instance in a running host (vendor-measured) | Per-tool folder grants | Deny-by-default, per-host grants | Host-held sessions | Codex, Goose, Pi |
 
 ## Contributing
 
